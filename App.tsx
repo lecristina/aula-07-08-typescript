@@ -1,17 +1,24 @@
 import React, {useState} from 'react';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, StatusBar } from 'react-native';
 
+interface Contato {
+  nome : string;
+  email : string;
+  telefone : string;
+}
 class ContatoServico {
   fetcher = new ContatoFetcher();
-  salvar() {
+  salvar(contato : Contato) {
     console.log('Camada serviço: salvar()');
-    this.fetcher.salvarAPI();
+    console.log(`Camada Serviço : salvando email: $(contato.email)`);
+    this.fetcher.salvarAPI(contato);
   };
 }
 
 class ContatoFetcher{
-  salvarAPI() {
+  salvarAPI(contato : Contato) {
     console.log('Camada fetcher: salvarAPI()');
+    console.log(`Camada Serviço : salvando email: $(contato.email)`);
   }
 }
 
@@ -20,8 +27,9 @@ const useContatoControl = () => {
 
   const [email, setEmail] = useState<string>('');
   const salvar = () => {
+    const contato : Contato = {nome: '', email, telefone: ''};
     console.log('Camada control: salvar()');
-    servico.salvar();
+    servico.salvar(contato);
   }
   return {
     email,
